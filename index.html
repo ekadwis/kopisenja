@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Senja — Specialty Coffee House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1410; --bg2:#221a14; --cream:#f3e9dc; --cream-soft:#e6d7c3;
+    --accent:#c9853f; --accent-light:#e0a85f; --espresso:#0f0b08;
+    --muted:#9a8872;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--cream);
+    font-family:'Outfit',sans-serif; line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--espresso)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;line-height:1.05}
+
+  /* grain texture */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+    opacity:.04;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 40px;mix-blend-mode:difference;}
+  .logo{font-family:'Fraunces',serif;font-size:1.4rem;letter-spacing:.5px;color:#fff}
+  .logo span{color:var(--accent-light)}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:#fff;text-decoration:none;font-size:.82rem;
+    text-transform:uppercase;letter-spacing:2px;transition:opacity .3s}
+  .nav-links a:hover{opacity:.6}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  header{min-height:100vh;display:flex;align-items:center;position:relative;
+    background:
+      radial-gradient(ellipse at 70% 30%,rgba(201,133,63,.18),transparent 55%),
+      linear-gradient(180deg,var(--espresso),var(--bg));
+    overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;
+    align-items:center;width:100%}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+  .eyebrow{font-size:.78rem;letter-spacing:5px;text-transform:uppercase;
+    color:var(--accent-light);margin-bottom:24px;
+    opacity:0;animation:rise .9s .1s forwards}
+  .hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:300;margin-bottom:26px}
+  .hero h1 em{font-style:italic;color:var(--accent-light)}
+  .hero h1 .ln{display:block;opacity:0;animation:rise 1s forwards}
+  .hero h1 .ln:nth-child(1){animation-delay:.2s}
+  .hero h1 .ln:nth-child(2){animation-delay:.35s}
+  .hero h1 .ln:nth-child(3){animation-delay:.5s}
+  .hero p{max-width:430px;color:var(--cream-soft);font-size:1.05rem;
+    margin-bottom:36px;opacity:0;animation:rise 1s .65s forwards}
+  .btn{display:inline-block;background:var(--accent);color:var(--espresso);
+    padding:15px 34px;border-radius:40px;text-decoration:none;font-weight:500;
+    letter-spacing:.5px;transition:transform .3s,background .3s;
+    opacity:0;animation:rise 1s .8s forwards}
+  .btn:hover{transform:translateY(-3px);background:var(--accent-light)}
+  .btn.ghost{background:transparent;border:1px solid var(--muted);color:var(--cream);margin-left:12px}
+  .hero-visual{position:relative;height:520px;border-radius:200px 200px 24px 24px;
+    overflow:hidden;opacity:0;animation:fade 1.4s .5s forwards;
+    box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+  @media(max-width:860px){.hero-visual{height:340px}}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;
+    transition:transform 8s ease}
+  .hero-visual:hover img{transform:scale(1.08)}
+  .badge{position:absolute;bottom:26px;left:26px;background:rgba(15,11,8,.85);
+    backdrop-filter:blur(6px);padding:14px 20px;border-radius:14px;
+    border:1px solid rgba(201,133,63,.3)}
+  .badge b{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--accent-light);display:block}
+  .badge small{color:var(--muted);font-size:.7rem;letter-spacing:1px;text-transform:uppercase}
+
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  @keyframes fade{to{opacity:1}}
+  .hero .eyebrow,.hero h1 .ln,.hero p,.btn{transform:translateY(20px)}
+
+  /* section header */
+  section{padding:120px 0}
+  .sec-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:16px}
+  .sec-title{font-size:clamp(2rem,4.5vw,3.3rem);font-weight:300;margin-bottom:50px}
+  .sec-title em{font-style:italic;color:var(--accent-light)}
+
+  /* about */
+  .about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:30px}}
+  .about-grid img{width:100%;border-radius:18px;height:420px;object-fit:cover}
+  .about p{color:var(--cream-soft);margin-bottom:18px}
+  .stats{display:flex;gap:40px;margin-top:30px}
+  .stats b{font-family:'Fraunces',serif;font-size:2.2rem;color:var(--accent-light);display:block}
+  .stats small{color:var(--muted);font-size:.8rem}
+
+  /* menu */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:860px){.menu-grid{grid-template-columns:1fr}}
+  .card{background:var(--bg2);border:1px solid rgba(201,133,63,.12);
+    border-radius:18px;overflow:hidden;transition:transform .4s,border-color .4s}
+  .card:hover{transform:translateY(-8px);border-color:rgba(201,133,63,.4)}
+  .card .ph{height:200px;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .ph img{transform:scale(1.1)}
+  .card-body{padding:24px}
+  .card-body .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .card-body h3{font-size:1.35rem}
+  .card-body .price{color:var(--accent-light);font-family:'Fraunces',serif;font-size:1.2rem}
+  .card-body p{color:var(--muted);font-size:.9rem}
+
+  /* gallery */
+  .gallery{background:var(--bg2)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+  .gal-grid div{border-radius:12px;overflow:hidden;height:230px}
+  .gal-grid div:nth-child(1),.gal-grid div:nth-child(4){grid-row:span 2;height:auto}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:saturate(.9)}
+  .gal-grid div:hover img{transform:scale(1.08);filter:saturate(1.1)}
+
+  /* testimonial */
+  .quote{text-align:center;max-width:760px;margin:0 auto}
+  .quote .mark{font-family:'Fraunces',serif;font-size:5rem;color:var(--accent);line-height:.5;display:block;margin-bottom:10px}
+  .quote h2{font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:300;font-style:italic;margin-bottom:28px}
+  .quote .who{color:var(--accent-light);letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+
+  /* contact */
+  .contact{background:linear-gradient(180deg,var(--bg),var(--espresso))}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  .info-item{margin-bottom:24px}
+  .info-item small{color:var(--accent);letter-spacing:2px;text-transform:uppercase;font-size:.72rem;display:block;margin-bottom:4px}
+  .info-item p{font-size:1.1rem}
+  .form input,.form textarea{width:100%;background:var(--bg2);border:1px solid rgba(201,133,63,.15);
+    color:var(--cream);padding:15px 18px;border-radius:12px;margin-bottom:14px;font-family:inherit;font-size:.95rem}
+  .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+  .form textarea{resize:vertical;min-height:120px}
+
+  footer{padding:40px 0;text-align:center;border-top:1px solid rgba(201,133,63,.1);color:var(--muted);font-size:.85rem}
+  footer .logo{font-size:1.2rem;margin-bottom:10px;display:inline-block}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Kopi <span>Senja</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="wrap hero-grid">
+    <div class="hero">
+      <div class="eyebrow">Specialty Coffee · Sejak 2018</div>
+      <h1>
+        <span class="ln">Secangkir</span>
+        <span class="ln"><em>ketenangan</em></span>
+        <span class="ln">di tiap senja.</span>
+      </h1>
+      <p>Biji kopi pilihan dari petani lokal, diseduh dengan sabar. Tempat di mana waktu melambat dan aroma jadi cerita.</p>
+      <a href="#menu" class="btn">Lihat Menu</a>
+      <a href="#kontak" class="btn ghost">Reservasi</a>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&q=80" alt="Latte art">
+      <div class="badge"><b>4.9 ★</b><small>1.200+ ulasan</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="wrap about-grid reveal">
+    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=80" alt="Interior kafe">
+    <div>
+      <div class="sec-tag">Tentang Kami</div>
+      <h2 class="sec-title">Lebih dari <em>sekadar</em> kopi</h2>
+      <p>Kopi Senja lahir dari kecintaan sederhana: menikmati secangkir kopi tanpa terburu-buru. Kami memanggang biji sendiri setiap pagi dan menyajikannya dengan hangat.</p>
+      <p>Ruang kami dirancang sebagai tempat singgah — untuk bekerja, berbincang, atau sekadar diam menikmati senja.</p>
+      <div class="stats">
+        <div><b>12</b><small>Varian biji</small></div>
+        <div><b>8th</b><small>Berkarya</small></div>
+        <div><b>100%</b><small>Lokal</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">Menu Pilihan</div>
+      <h2 class="sec-title">Favorit di <em>cangkir</em> kami</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="card reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Espresso"></div>
+        <div class="card-body">
+          <div class="row"><h3>Es Kopi Senja</h3><span class="price">28k</span></div>
+          <p>Signature kami — espresso, susu segar, dan gula aren khas.</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Cappuccino"></div>
+        <div class="card-body">
+          <div class="row"><h3>Cappuccino</h3><span class="price">32k</span></div>
+          <p>Foam lembut di atas double shot yang seimbang dan creamy.</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Pour over"></div>
+        <div class="card-body">
+          <div class="row"><h3>Pour Over</h3><span class="price">35k</span></div>
+          <p>Single origin diseduh manual untuk rasa yang paling jujur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" class="gallery">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">Galeri</div>
+      <h2 class="sec-title">Suasana <em>Kopi Senja</em></h2>
+    </div>
+    <div class="gal-grid reveal">
+      <div><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=600&q=80" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="quote reveal">
+      <span class="mark">"</span>
+      <h2>Tempat favorit saya menutup hari. Kopinya konsisten enak, dan suasananya bikin betah berlama-lama.</h2>
+      <div class="who">Dinda P. — Pelanggan setia</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="contact">
+  <div class="wrap contact-grid reveal">
+    <div>
+      <div class="sec-tag">Kunjungi Kami</div>
+      <h2 class="sec-title">Mampir, <em>yuk</em></h2>
+      <div class="info-item"><small>Alamat</small><p>Jl. Senja Indah No. 24, Tangerang</p></div>
+      <div class="info-item"><small>Jam Buka</small><p>Setiap hari · 08.00 – 22.00 WIB</p></div>
+      <div class="info-item"><small>Telepon</small><p>+62 812 3456 7890</p></div>
+      <div class="info-item"><small>Instagram</small><p>@kopisenja.id</p></div>
+    </div>
+    <div class="form">
+      <input type="text" placeholder="Nama lengkap">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="Pesan / reservasi meja..."></textarea>
+      <a href="#" class="btn" style="animation:none;opacity:1;transform:none">Kirim Pesan</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Kopi <span style="color:var(--accent-light)">Senja</span></div>
+  <p>© 2026 Kopi Senja. Dibuat dengan ♥ dan kafein.</p>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>{
+    es.forEach((e,i)=>{if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'),i*60);
+      io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
